@@ -11,6 +11,7 @@ import ProductsController from "../controllers/market/products.controller.js";
 import OrdersController from "../controllers/market/orders.controller.js";
 import AuthController from "../controllers/auth/auth.controller.js";
 import AdminController from "../controllers/admin/admin.controller.js";
+import RetrospectiveController from "../controllers/retrospective/retrospective.controller.js";
 
 import errorHandler from "../errors/errorHandler.js";
 
@@ -26,6 +27,7 @@ const routes = (app) => {
   const productsController = new ProductsController();
   const ordersController = new OrdersController();
   const adminController = new AdminController();
+  const retrospectiveController = new RetrospectiveController();
 
   // Auth routes
   app.post("/login", (req, res) => sessionsController.loginUser(req, res));
@@ -47,6 +49,9 @@ const routes = (app) => {
   );
   app.get("/statement", verifyToken, (req, res, next) =>
     transactionsController.getStatement(req, res, next),
+  );
+  app.get("/retrospective", verifyToken, (req, res, next) =>
+    retrospectiveController.getRetrospective(req, res, next),
   );
   app.post("/make-transfer", verifyToken, (req, res, next) =>
     transactionsController.makeTransfer(req, res, next),
