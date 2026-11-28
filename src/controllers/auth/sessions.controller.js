@@ -26,7 +26,6 @@ class SessionsController {
 
       res.status(201).json(token);
     } catch (erro) {
-      console.error(erro);
       res.status(403).json({ Erro: erro.message });
     }
   }
